@@ -20,11 +20,10 @@ wheels/
 # Caches / logs
 .pytest_cache/
 .ruff_cache/
+.cruzness/
+cruzness.yml
 *.log
 
 # Editors
 .vscode/
 .idea/
-
-# Local agent config (contains machine-specific mounts)
-opencode.json

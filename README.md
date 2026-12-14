@@ -17,6 +17,17 @@ docker run -i --rm --name ImageToolingMCP --mount type=bind,src=.,dst=/workspace
 
 Local: `uv sync && uv run python -m image_mcp.server`.
 
+### Use with OpenCode
+
+The repository ships an `opencode.json` that loads CruzNess and a `cruzness.yml` that enables its frontend package, including its bundled ImageTooling MCP. Build the image it expects, then start OpenCode from the repository root:
+
+```sh
+docker build -t imagetooling .
+opencode
+```
+
+Docker must be running. The MCP mounts the project directory at `/workspace`; pass image paths relative to it, e.g. `/workspace/img/photo.jpg`.
+
 The server currently calls `mcp.run()` without a transport, so FastMCP uses
 stdio (not HTTP, SSE, or streamable HTTP). Therefore this deployment does not
 publish port `6742`; adding `-p 6742:6742` would not expose a listening
