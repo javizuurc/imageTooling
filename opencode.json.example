@@ -8,11 +8,13 @@
         "run",
         "-i",
         "--rm",
+        "--workdir",
+        "/workspace",
         "--name",
         "ImageToolingMCP",
         "--mount",
         "type=bind,src=.,dst=/workspace",
-        "imagetooling"
+        "ghcr.io/javizuurc/imagetooling:latest"
       ],
       "enabled": true
     }
