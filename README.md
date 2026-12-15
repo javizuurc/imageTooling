@@ -11,9 +11,11 @@ MCP server (FastMCP + Pillow) to speed up image work in web development: geometr
 ## Quickstart
 
 ```sh
-docker build -t imagetooling .
-docker run -i --rm --name ImageToolingMCP --mount type=bind,src=.,dst=/workspace imagetooling
+docker pull ghcr.io/javizuurc/imagetooling:latest
+docker run -i --rm --workdir /workspace --name ImageToolingMCP --mount type=bind,src=.,dst=/workspace ghcr.io/javizuurc/imagetooling:latest
 ```
+
+Or build locally: `docker build -t imagetooling .` and replace the image reference with `imagetooling`.
 
 Local: `uv sync && uv run python -m image_mcp.server`.
 
